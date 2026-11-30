@@ -1,0 +1,93 @@
+##Python Fundamentals: Scripts & Control Flow
+#Q1Write a script that declares variables of each type (int, float, str, bool), performs arithmetic operations, and prints formatted output using f-strings.
+# Declare different data types
+
+name = "Lipi"              # String (str)
+age = 38                    # Integer (int)
+height = 1.53               # Floating-point (float)
+is_data_engineer = True     # Boolean (bool)
+
+# perform arithmatic operations
+a = 20
+b = 10
+
+addition = a + b
+subtraction = a - b
+multiplication = a * b
+division = a / b
+modulus = a % b
+exponentiation = a ** 2
+
+print("----- Personal Information -----")
+print(f"Name: {name}")
+print(f"Age: {age}")
+print(f"Height: {height} metres")
+print(f"Is Data Engineer: {is_data_engineer}")
+
+print("\n----- Data Types -----")
+print(f"Type of age: {type(age)}")
+print(f"Type of height: {type(height)}")
+print(f"Type of name: {type(name)}")
+print(f"Type of is_data_engineer: {type(is_data_engineer)}")
+
+print("\n----- Arithmetic Operations -----")
+print(f"Addition: {a} + {b} = {addition}")
+print(f"Subtraction: {a} - {b} = {subtraction}")
+print(f"Multiplication: {a} * {b} = {multiplication}")
+print(f"Division: {a} / {b} = {division}")
+print(f"Modulus: {a} % {b} = {modulus}")
+print(f"Exponentiation: {a} ** 2 = {exponentiation}")
+
+##Q2 Implement a function that accepts two numbers and returns their sum, difference, product, and quotient as a tuple — call it with at least three different input pairs.
+
+def calculate_operations(num1,num2):
+    addition = num1 + num2
+    difference = num1 - num2
+    product = num1 * num2
+    if num2 !=0:
+        quotient=num1/num2
+    else:
+        quotient=None
+    return (addition, difference, product, quotient)
+result1 = calculate_operations(20, 10)
+result2 = calculate_operations(50, 5)
+result3 = calculate_operations(15, 3)
+
+print("First pair (20, 10) : ", result1)
+print("Second pair (50, 5) : ", result2)
+print("Third pair (15, 3) : ", result3)
+
+##Q3Use a for loop with range() to generate a multiplication table (1–10) and print it in a formatted grid.
+def multiplication_table(start, end):
+
+    print("MULTIPLICATION TABLE")
+    print("-" * 75)
+
+    for i in range(start, end + 1):
+
+        for j in range(start, end + 1):
+            print(f"{i * j:6}", end="")
+
+        print()
+
+
+# Call the function
+multiplication_table(1, 10)
+
+##Q4Write a temperature converter that reads a value and unit (C/F) and uses if/elif/else to convert and display the result.
+def temperature_converter(temperature, unit):
+
+    if unit.upper() == "C":
+        return (temperature * 9/5) + 32
+
+    elif unit.upper() == "F":
+        return (temperature - 32) * 5/9
+
+    else:
+        return None
+
+
+# Test the function
+print(f"25°C = {temperature_converter(25, 'C'):.2f}°F")
+print(f"98.6°F = {temperature_converter(98.6, 'F'):.2f}°C")
+
