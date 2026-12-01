@@ -1,0 +1,656 @@
+#Q1  Variables and Data Types
+product_name = "Laptop"
+price = 799.99
+quantity = 10
+is_available = True
+
+print("Product Name: ",product_name,type(product_name))
+print("Price:",price, type(price))
+print("Quantity:", quantity, type(quantity))
+print("Is Available:", is_available, type(is_available))
+# Calculate total inventory value
+total_value = quantity * price
+print(f"Total inventory value:, ${total_value:.2f}")
+
+#Q2 String Operations
+sentence = "python programming is fun and powerful"
+title_sentence=sentence.title()
+print("Title Sentence:",title_sentence)
+
+#Count letter 'p' (case-insensitive)
+count_p=sentence.lower().count("p")
+print("Count:", count_p)
+
+# Replace 'fun' with 'exciting'
+new_sentence=sentence.replace("fun","exciting")
+print("New sentence:",new_sentence)
+
+#Extract 'programming' using slicing
+extract=sentence[7:18]
+print("Extracted word:",extract)
+
+#Check startswith and endswith
+print(sentence.startswith("python"))
+print(sentence.endswith("powerful"))
+
+#Q3 Conditionals
+def calculate_grade(score):
+    if score >= 90 and score <= 100:
+        print("Grade: A+ (Outstanding)")
+    elif score >= 80:
+        print("Grade: A (Excellent)")
+    elif score >= 70:
+        print("Grade: B (Good)")
+    elif score >= 60:
+        print("Grade: C (Average)")
+    elif score >=50:
+        print("Grade: D (Below Average)")
+    else:
+        print("Grade: F (Fail)")
+    if score >=50:
+        print("Pass")
+    else:
+        print("Fail")
+scores=[95,73,45]
+for score in scores:
+    print("\nStudent Score:",score)
+    calculate_grade(score)
+
+#Loops
+#Q4 (a)
+#Multiplication table of 7
+
+
+for i in range(1, 11):
+    result = 7 * i
+    print(f"7 x {i} = {result}")
+
+
+#Q4 (b): Sum of numbers divisible by both 3 and 5
+number=1
+sum=0
+while number < 100:
+    if number%3==0 and number%5==0:
+        sum=sum+number
+    number=number+1
+print("Sum of numbers divisible by 3 or 5 :", sum)
+
+#Q4 (c): Print a star pattern using nested loops
+for i in range(1,6):
+    for j in range(i):
+        print("*", end="")
+    print()
+
+#Q5 (a): Calculate BMI using a function
+def calculate_bmi(weight_kg,height_m):
+    bmi=weight_kg/(height_m**2)
+    bmi=round(bmi,2)
+    
+    if bmi <18.5:
+        category="Underweight"
+    elif bmi <= 24.9:
+        category="Normal"
+    elif bmi <= 29.9:
+        categoory="Overweight"
+    else:
+        category="Obesity"
+    return (bmi,category)
+result1 = calculate_bmi(70, 1.75)
+result2 = calculate_bmi(95, 1.68)
+print("Person1:", result1)
+print("Person2:", result2)
+
+
+#Q5 (b): Check whether a number is prime
+
+def is_prime(n):
+
+    # Numbers less than or equal to 1 are not prime
+    if n <= 1:
+        return False
+
+    # Check divisibility
+    for i in range(2, n):
+
+        if n % i == 0:
+            return False
+
+    return True
+
+
+# Print prime numbers between 1 and 50
+print("Prime numbers between 1 and 50:")
+
+for number in range(1, 51):
+
+    if is_prime(number):
+        print(number, end=" ")
+
+
+#Q6. Basic Functions
+#Q6(a)
+def create_profile(**kwargs):
+
+    # Set default name if name is missing
+    if "name" not in kwargs:
+        kwargs["name"] = "Anonymous"
+
+    # Create an empty string
+    profile = ""
+
+    # Loop through all key-value pairs
+    for key, value in kwargs.items():
+        profile += f"{key}: {value}\n"
+
+    return profile
+
+
+# Test the function
+result = create_profile(
+    name="Alice",
+    age=30,
+    city="London",
+    role="Developer"
+)
+
+print(result)
+
+
+#Q6(b)
+
+students = [
+    ("Alice", 88),
+    ("Bob", 95),
+    ("Charlie", 72),
+    ("Diana", 91)
+]
+
+# Sort by score in descending order
+sorted_students = sorted(
+    students,
+    key=lambda x: x[1],
+    reverse=True
+)
+
+print(sorted_students)
+
+#Q6(c)
+
+# Define three lambda functions
+
+double = lambda x: x * 2
+
+add_ten = lambda x: x + 10
+
+square = lambda x: x ** 2
+
+
+# Create the main function
+def apply_operations(number, *operations):
+
+    for operation in operations:
+        number = operation(number)
+
+    return number
+
+
+# Call the function
+result = apply_operations(5, double, add_ten, square)
+
+print("Final result:", result)
+
+
+#Q7. Scope and Closures
+
+def make_counter(start=0):
+
+    # Variable belonging to the outer function
+    count = start
+
+    # Inner function to increment counter
+    def increment():
+        nonlocal count
+        count += 1
+
+    # Inner function to get current counter value
+    def get_count():
+        return count
+
+    # Return both functions in a dictionary
+    return {
+        "increment": increment,
+        "get_count": get_count
+    }
+
+
+# Create two independent counters
+counter_a = make_counter()
+counter_b = make_counter(10)
+
+# Increment counter A twice
+counter_a["increment"]()
+counter_a["increment"]()
+
+# Increment counter B once
+counter_b["increment"]()
+
+# Print current values
+print(counter_a["get_count"]())
+print(counter_b["get_count"]())
+
+
+#Q8. Lists and Tuples
+#Q8(a) Sort in descending order without modifying original
+
+numbers = [15, 8, 23, 4, 42, 16, 7, 35, 19, 11]
+
+sorted_numbers = sorted(numbers, reverse=True)
+
+print("Descending order:", sorted_numbers)
+print("Original list:", numbers)
+
+
+# b) Find second largest and second smallest
+second_largest = sorted(numbers)[-2]
+second_smallest = sorted(numbers)[1]
+
+print("Second largest:", second_largest)
+print("Second smallest:", second_smallest)
+
+
+# c) Extract all even numbers using list comprehension
+even_numbers = [n for n in numbers if n % 2 == 0]
+
+print("Even numbers:", even_numbers)
+
+
+# d) Replace each number with even or odd
+even_odd = ["even" if n % 2 == 0 else "odd" for n in numbers]
+
+print("Even/Odd list:", even_odd)
+
+
+#Q8(b)
+
+def analyse_scores(scores):
+
+    highest = max(scores, key=lambda x: x[1])
+    lowest = min(scores, key=lambda x: x[1])
+
+    # Calculate total using a for loop
+    total = 0
+
+    for name, score in scores:
+        total += score
+
+    # Calculate average
+    average = round(total / len(scores), 1)
+
+    return {
+        "highest": highest,
+        "lowest": lowest,
+        "average": average
+    }
+
+
+# Test
+scores = [
+    ("Alice", 88),
+    ("Bob", 72),
+    ("Charlie", 95),
+    ("Diana", 64),
+    ("Eve", 81)
+]
+
+result = analyse_scores(scores)
+
+print(result)
+
+
+#Q8(c)
+
+pairs = [(3, 8), (1, 2), (7, 5), (4, 9), (2, 1)]
+
+# Swap elements and filter tuples with sum >= 10
+result = [(y, x) for x, y in pairs if x + y >= 10]
+
+print(result)
+
+
+#Dictionaries and Sets
+#Q9(a)
+
+orders = [
+    {"product": "Laptop", "qty": 2, "price": 999.99},
+    {"product": "Mouse", "qty": 5, "price": 29.99},
+    {"product": "Laptop", "qty": 1, "price": 999.99},
+    {"product": "Keyboard", "qty": 3, "price": 79.99},
+    {"product": "Mouse", "qty": 2, "price": 29.99},
+    {"product": "Monitor", "qty": 1, "price": 449.99},
+    {"product": "Keyboard", "qty": 1, "price": 79.99}
+]
+
+# Create an empty summary dictionary
+summary = {}
+
+# Process each order
+for order in orders:
+
+    product = order["product"]
+    qty = order["qty"]
+    price = order["price"]
+
+    revenue = qty * price
+
+    # Check whether product already exists
+    if product not in summary:
+
+        summary[product] = {
+            "total_quantity": 0,
+            "total_revenue": 0.0,
+            "number_of_orders": 0
+        }
+
+    # Update product summary
+    summary[product]["total_quantity"] += qty
+    summary[product]["total_revenue"] += revenue
+    summary[product]["number_of_orders"] += 1
+
+
+# Print summary
+for product, details in summary.items():
+
+    print(f"\nProduct: {product}")
+    print("Total Quantity:", details["total_quantity"])
+    print("Total Revenue: $", round(details["total_revenue"], 2))
+    print("Number of Orders:", details["number_of_orders"])
+
+
+#Dictionaries and Sets
+#Q9(a)
+
+orders = [
+    {"product": "Laptop", "qty": 2, "price": 999.99},
+    {"product": "Mouse", "qty": 5, "price": 29.99},
+    {"product": "Laptop", "qty": 1, "price": 999.99},
+    {"product": "Keyboard", "qty": 3, "price": 79.99},
+    {"product": "Mouse", "qty": 2, "price": 29.99},
+    {"product": "Monitor", "qty": 1, "price": 449.99},
+    {"product": "Keyboard", "qty": 1, "price": 79.99}
+]
+
+# Create an empty summary dictionary
+summary = {}
+
+# Process each order
+for order in orders:
+
+    product = order["product"]
+    qty = order["qty"]
+    price = order["price"]
+
+    revenue = qty * price
+
+    # Check whether product already exists
+    if product not in summary:
+
+        summary[product] = {
+            "total_quantity": 0,
+            "total_revenue": 0.0,
+            "number_of_orders": 0
+        }
+
+    # Update product summary
+    summary[product]["total_quantity"] += qty
+    summary[product]["total_revenue"] += revenue
+    summary[product]["number_of_orders"] += 1
+
+
+# Print summary
+for product, details in summary.items():
+
+    print(f"\nProduct: {product}")
+    print("Total Quantity:", details["total_quantity"])
+    print("Total Revenue: $", round(details["total_revenue"], 2))
+    print("Number of Orders:", details["number_of_orders"])
+
+
+#Modules and Imports
+#Q10(a)
+
+import math
+import random
+
+# Generate 10 random floating-point numbers
+numbers = []
+
+for i in range(10):
+    num = random.uniform(1.0, 100.0)
+    numbers.append(num)
+
+print("Random Numbers:", numbers)
+print("\nCeiling and Floor Values:")
+
+# Calculate ceiling and floor for each number
+for num in numbers:
+    print(
+        f"Number: {num:.2f}, "
+        f"Ceiling: {math.ceil(num)}, "
+        f"Floor: {math.floor(num)}"
+    )
+
+# Calculate mean without using sum()
+total = 0
+
+for num in numbers:
+    total += num
+
+mean_value = total / len(numbers)
+
+# Round mean to 2 decimal places
+print("\nMean:", round(mean_value, 2))
+
+#Q10(b)
+import datetime as dt
+
+# 1. Print today's date
+today = dt.date.today()
+
+print("Today's Date:", today.strftime("%d %B %Y"))
+
+# 2. Calculate days remaining until New Year's Day 2027
+new_year = dt.date(2027, 1, 1)
+
+days_remaining = (new_year - today).days
+
+print("Days left until New Year 2027:", days_remaining)
+
+# 3. Find the next 5 Mondays
+next_mondays = []
+
+# Calculate days until the next Monday
+days_until_monday = (7 - today.weekday()) % 7
+
+# If today is Monday, start from next Monday
+if days_until_monday == 0:
+    days_until_monday = 7
+
+first_monday = today + dt.timedelta(days=days_until_monday)
+
+# Generate the next 5 Mondays
+for i in range(5):
+    monday = first_monday + dt.timedelta(weeks=i)
+    next_mondays.append(monday)
+
+print("\nNext 5 Mondays:")
+
+for monday in next_mondays:
+    print(monday.strftime("%d/%m/%Y"))
+
+#Error Handling
+#Q12
+def safe_calculator(expression_str):
+
+    try:
+        # Split the expression into three parts
+        parts = expression_str.split()
+
+        if len(parts) != 3:
+            raise ValueError("Invalid expression. Use format: number operator number")
+
+        # Extract number, operator and number
+        num1 = float(parts[0])
+        operator = parts[1]
+        num2 = float(parts[2])
+
+        # Perform calculation
+        if operator == "+":
+            result = num1 + num2
+
+        elif operator == "-":
+            result = num1 - num2
+
+        elif operator == "*":
+            result = num1 * num2
+
+        elif operator == "/":
+            result = num1 / num2
+
+        elif operator == "//":
+            result = num1 // num2
+
+        elif operator == "%":
+            result = num1 % num2
+
+        elif operator == "**":
+            result = num1 ** num2
+
+        else:
+            raise ValueError("Unsupported operator: " + operator)
+
+    except ZeroDivisionError:
+        print("Error: Cannot divide by zero.")
+
+    except ValueError as e:
+        print("Value Error:", e)
+
+    else:
+        print("Result:", result)
+
+    finally:
+        print("Calculation attempted.")
+
+
+# Test cases
+safe_calculator("10 + 5")
+print()
+
+safe_calculator("20 / 0")
+print()
+
+safe_calculator("abc * 2")
+print()
+
+safe_calculator("8 ^ 3")
+
+#Q12. File Handling
+import json
+import csv
+
+# a) Create a list of 5 employee dictionaries
+
+employees = [
+    {"name": "Alice", "department": "IT", "salary": 55000},
+    {"name": "Bob", "department": "HR", "salary": 40000},
+    {"name": "Charlie", "department": "IT", "salary": 65000},
+    {"name": "David", "department": "Finance", "salary": 60000},
+    {"name": "Emma", "department": "Finance", "salary": 50000}
+]
+
+# Save employee data into JSON file
+try:
+    with open("employees.json", "w") as json_file:
+        json.dump(employees, json_file, indent=4)
+
+    print("Employee data saved to employees.json")
+
+except OSError as e:
+    print("Error writing JSON file:", e)
+
+
+# b) Read JSON file and write data into CSV file
+
+try:
+    with open("employees.json", "r") as json_file:
+        employee_data = json.load(json_file)
+
+    with open("employees.csv", "w", newline="") as csv_file:
+
+        fieldnames = ["name", "department", "salary"]
+
+        writer = csv.DictWriter(csv_file, fieldnames=fieldnames)
+
+        # Write CSV headers
+        writer.writeheader()
+
+        # Write employee records
+        writer.writerows(employee_data)
+
+    print("Employee data saved to employees.csv")
+
+except FileNotFoundError:
+    print("Error: JSON file not found.")
+
+except (OSError, json.JSONDecodeError) as e:
+    print("Error processing JSON/CSV file:", e)
+
+
+# c) Read CSV and calculate summary
+
+try:
+    with open("employees.csv", "r", newline="") as csv_file:
+
+        reader = csv.DictReader(csv_file)
+
+        total_employees = 0
+        total_salary = 0
+        department_salary = {}
+
+        for employee in reader:
+
+            total_employees += 1
+
+            salary = float(employee["salary"])
+            department = employee["department"]
+
+            total_salary += salary
+
+            if department in department_salary:
+                department_salary[department] += salary
+            else:
+                department_salary[department] = salary
+
+        if total_employees > 0:
+
+            average_salary = total_salary / total_employees
+
+            highest_department = max(
+                department_salary,
+                key=department_salary.get
+            )
+
+            print("\n----- Employee Summary -----")
+            print("Total Employees:", total_employees)
+            print("Average Salary:", round(average_salary, 2))
+            print("Department with Highest Total Salary:", highest_department)
+            print("Highest Department Salary:", department_salary[highest_department])
+
+        else:
+            print("No employee records found.")
+
+except FileNotFoundError:
+    print("Error: CSV file not found.")
+
+except (OSError, ValueError, KeyError) as e:
+    print("Error reading CSV file:", e)
+
